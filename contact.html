@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TheAvciTR | İletişim</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <style>
+        /* --- MİNİK STİL DÜZELTMELERİ --- */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+        .status-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(46, 204, 113, 0.1); color: #2ecc71;
+            padding: 6px 15px; border-radius: 20px; font-size: 0.85rem;
+            margin-bottom: 25px; border: 1px solid rgba(46, 204, 113, 0.2);
+        }
+        .status-dot {
+            width: 8px; height: 8px; background-color: #2ecc71;
+            border-radius: 50%; margin-right: 10px; animation: pulse 2s infinite;
+        }
+
+        /* --- FORM STİLLERİ --- */
+        textarea { resize: none; }
+        select {
+            width: 100%; padding: 15px; margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc; border-radius: 12px; outline: none; appearance: none;
+        }
+        select option { background-color: #1a1a1a; color: white; }
+
+        /* --- POPUP (MODAL) STİLİ --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center;
+            z-index: 9999; opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-box {
+            background: #1a1a1a; padding: 30px; border-radius: 15px;
+            border: 1px solid #333; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: scale(0.8); transition: transform 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+
+        .modal-title { font-size: 1.2rem; color: #fff; margin-bottom: 20px; font-weight: bold; }
+        .close-modal {
+            margin-top: 15px; color: #aaa; cursor: pointer; font-size: 0.9rem; text-decoration: underline;
+        }
+
+        /* SSS Detayları */
+        details { background: rgba(255,255,255,0.03); margin-bottom: 10px; border-radius: 10px; overflow: hidden; }
+        summary { padding: 15px; cursor: pointer; font-size: 0.9rem; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+        summary::after { content: '+'; font-size: 1.2rem; font-weight: bold; }
+        details[open] summary::after { content: '-'; }
+        .faq-content { padding: 0 15px 15px 15px; font-size: 0.85rem; color: #aaa; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="securityModal">
+        <div class="modal-box">
+            <div class="modal-title">Güvenlik Kontrolü 🔒</div>
+            <div class="g-recaptcha" 
+                 data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+                 data-callback="onCaptchaSuccess">
+            </div>
+            <div class="close-modal" onclick="closeModal()">İptal Et</div>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="logo">
+            <img src="logo.png" alt="TheAvciTR Logo" class="logo-img"> 
+        </div>
+
+        <nav class="desktop-nav">
+            <a href="index.html">Ev</a>
+            <a href="projects.html">Projeler</a>
+            <a href="about.html">Biz</a>
+            <a href="contact.html" class="active">İletişim</a> 
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <div class="section-title">İletişim 📨</div>
+
+        <div class="contact-wrapper">
+
+            <div class="contact-left">
+                
+                <div style="text-align: center;">
+                    <div class="status-badge">
+                        <div class="status-dot"></div>
+                        Yeni Projelere Açığım
+                    </div>
+                </div>
+
+                <p style="margin-bottom: 20px; opacity: 0.8; text-align: center; color: #94a3b8;">
+                    Bir fikrin mi var? Bizimle paylaş, gerisini kodlayalım.
+                </p>
+                
+                <form id="iletisimFormu">
+                    <div style="position: relative;">
+                        <select id="konu" required>
+                            <option value="" disabled selected>Konu Seçiniz...</option>
+                            <option value="Proje/İş Teklifi">Proje / İş Teklifi</option>
+                            <option value="Freelance Destek">Freelance Destek</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down" style="position: absolute; right: 15px; top: 18px; color: #888; pointer-events: none;"></i>
+                    </div>
+
+                    <input type="text" id="isim" name="name" placeholder="Adınız Soyadınız" required>
+                    
+                    <input type="email" id="email" name="email" placeholder="E-posta Adresiniz" required>
+                    
+                    <textarea id="mesaj" name="message" rows="4" placeholder="Mesajınız..." required></textarea>
+                    
+                    <button type="submit" id="gonderBtn" class="btn-primary">Gönder</button>
+                </form>
+                
+                <div id="bildirimKutusu" style="margin-top: 15px; text-align: center; font-size: 0.9rem; font-weight: bold;"></div>
+            </div>
+
+            <div class="contact-right">
+                
+                <div class="social-grid">
+                    <a href="https://www.instagram.com/theavcitr/" class="social-btn instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://wa.me/905550360958" class="social-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/sum-avc%C4%B1-03b5793a5/" class="social-btn linkedin">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/theavcitr" class="social-btn github">
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+
+                <div class="faq-box">
+                    <div class="section-title" style="margin-top:0; font-size:1rem; margin-bottom:15px;">Merak Edilenler</div>
+                    <details><summary>Freelance proje alıyor musun?</summary><div class="faq-content">Evet, özellikle web geliştirme ve UI tasarımı konularında projelere açığım.</div></details>
+                    <details><summary>Hangi teknolojileri kullanıyorsun?</summary><div class="faq-content">HTML, CSS, JavaScript (Frontend) ve ihtiyaç duyulursa PHP/Node.js backend.</div></details>
+                    <details><summary>Fiyatlandırma nasıl?</summary><div class="faq-content">Projenin kapsamına göre değişmektedir. Detaylar için form üzerinden ulaşabilirsiniz.</div></details>
+                </div>
+
+            </div> 
+        </div> 
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Ev</span></a>
+        <a href="projects.html" class="nav-item"><i class="fa-solid fa-rocket"></i><span>Projeler</span></a>
+        <a href="about.html" class="nav-item"><i class="fa-solid fa-fingerprint"></i><span>Biz</span></a>
+        <a href="contact.html" class="nav-item active"><i class="fa-solid fa-paper-plane"></i><span>İletişim</span></a>
+    </nav>
+
+    <script>
+        const modal = document.getElementById('securityModal');
+        const form = document.getElementById('iletisimFormu');
+        const btn = document.getElementById('gonderBtn');
+        const bildirim = document.getElementById('bildirimKutusu');
+        let formDataCache = {};
+
+        // 1. Form Gönderilince (Verileri Al ve Modalı Aç)
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Verileri hazırla
+            const konu = document.getElementById('konu').value;
+            const isim = document.getElementById('isim').value;
+            const email = document.getElementById('email').value;
+            const mesaj = document.getElementById('mesaj').value;
+
+            // Konuyu mesajın içine ekleyelim ki backendde görünsün
+            const fullMessage = `[KONU: ${konu}]\n\n${mesaj}`;
+
+            formDataCache = {
+                name: isim,
+                email: email,
+                message: fullMessage
+            };
+
+            // Modalı Aç
+            modal.classList.add('active');
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+            grecaptcha.reset();
+        }
+
+        // 2. Captcha Başarılı Olunca -> BACKEND'E YOLLA
+        async function onCaptchaSuccess(token) {
+            // Modalı gizle
+            modal.classList.remove('active');
+            
+            // Butonu yükleniyor yap
+            const orjinalMetin = btn.innerText;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gönderiliyor...';
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            try {
+                // GERÇEK BACKEND İSTEĞİ
+                const response = await fetch('http://localhost:3000/send-email', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formDataCache)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // BAŞARILI
+                    bildirim.innerText = "Mesajın başarıyla iletildi! ✅";
+                    bildirim.style.color = "#2ecc71";
+                    form.reset();
+                    btn.style.backgroundColor = "#2ecc71";
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Gönderildi';
+                } else {
+                    // SUNUCU HATASI
+                    throw new Error(result.message || 'Sunucu hatası');
+                }
+
+            } catch (error) {
+                // HATA
+                console.error('Hata:', error);
+                bildirim.innerText = "Hata oluştu! Lütfen tekrar dene.";
+                bildirim.style.color = "#ef4444";
+                btn.style.backgroundColor = "#ef4444";
+                btn.innerHTML = 'Hata!';
+            }
+
+            // 3 saniye sonra butonu sıfırla
+            setTimeout(() => {
+                btn.innerText = orjinalMetin;
+                btn.disabled = false;
+                btn.style.opacity = "1";
+                btn.style.backgroundColor = "";
+                grecaptcha.reset();
+                setTimeout(() => { bildirim.innerText = ""; }, 4000);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

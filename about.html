@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TheAvciTR | Hakkımda</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- ÖZEL STİLLER --- */
+        
+        /* Profil Resmi ve Neon Efekti */
+        .profile-section {
+            display: flex; flex-direction: column; align-items: center; margin-bottom: 25px;
+        }
+        .profile-img-box {
+            width: 120px; height: 120px; border-radius: 50%;
+            padding: 4px; /* Çerçeve kalınlığı */
+            background: linear-gradient(45deg, #00f260, #0575e6); /* Neon renkler */
+            position: relative;
+            margin-bottom: 15px;
+            animation: glow 3s infinite alternate;
+        }
+        .profile-img {
+            width: 100%; height: 100%; border-radius: 50%;
+            object-fit: cover; border: 3px solid #121212; /* İç sınır */
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(0, 242, 96, 0.3); }
+            to { box-shadow: 0 0 25px rgba(5, 117, 230, 0.6); }
+        }
+
+        .name-title { font-size: 1.5rem; font-weight: bold; color: #fff; margin-bottom: 5px; }
+        .job-title { color: #888; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* Metin Alanı */
+        .bio-text {
+            color: #ccc; line-height: 1.6; font-size: 0.95rem;
+            text-align: center; margin-bottom: 30px;
+        }
+
+        /* Yetenek Etiketleri (Skills) */
+        .section-title {
+            font-size: 1.1rem; color: #fff; margin-bottom: 15px;
+            border-left: 4px solid #00f260; padding-left: 10px; font-weight: 600;
+        }
+        
+        .skills-container {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px;
+        }
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px; border-radius: 20px; color: #fff; font-size: 0.85rem;
+            transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;
+        }
+        .skill-tag:hover {
+            background: rgba(0, 242, 96, 0.15); border-color: #00f260; transform: translateY(-3px);
+        }
+        .skill-tag i { color: #00f260; }
+
+        /* İstatistik Kartları */
+        .stats-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #1a1a1a; padding: 20px; border-radius: 15px;
+            text-align: center; border: 1px solid #333;
+        }
+        .stat-number { font-size: 1.8rem; font-weight: bold; color: #fff; display: block; margin-bottom: 5px; }
+        .stat-label { font-size: 0.8rem; color: #888; }
+
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+    <div class="logo">
+        <img src="logo.png" alt="TheAvciTR Logo" class="logo-img"> 
+    </div>
+
+    <nav class="desktop-nav">
+    <a href="index.html">Ev</a>
+    <a href="projects.html">Projeler</a>
+    <a href="about.html" class="active">Biz</a> <a href="contact.html">İletişim</a>
+</nav>
+</header>
+
+    <main class="container">
+        <div class="card">
+            
+            <div class="profile-section">
+                <div class="profile-img-box">
+                    <img src="ben.jpg" alt="Profil" class="profile-img">
+                </div>
+                <div class="name-title">TheAvciTR</div>
+                <div class="job-title">Full Stack Developer</div>
+            </div>
+
+            <div class="bio-text">
+                Merhaba! Ben dijital dünyada fikirleri koda dönüştüren bir geliştiriciyim. 
+                Sadece çalışan değil, aynı zamanda yaşayan ve nefes alan tasarımlar yapıyorum. 
+                Minimalist tasarımları, temiz kod yapısını ve gece çalışmayı severim. 🌙
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #333; margin: 0 0 25px 0;">
+
+            <div class="section-title"></div>
+            <div class="skills-container">
+                <div class="skill-tag"><i class="fa-brands fa-html5"></i> HTML5</div>
+                <div class="skill-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+                <div class="skill-tag"><i class="fa-brands fa-js"></i> JavaScript</div>
+                <div class="skill-tag"><i class="fa-brands fa-python"></i> Python</div>
+                <div class="skill-tag"><i class="fa-solid fa-database"></i> SQL</div>
+                <div class="skill-tag"><i class="fa-brands fa-figma"></i> Tasarım</div>
+                <div class="skill-tag"><i class="fa-brands fa-database"></i> Back-end</div>
+            </div>
+
+            <div class="section-title">İstatistikler</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">3+</span>
+                    <span class="stat-label">Yıl Tecrübe</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Proje</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">Sınırsız</span>
+                    <span class="stat-label">Hata Çözümü</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">97%</span>
+                    <span class="stat-label">Müşteri Memnuniyeti</span>
+                </div>
+            </div>
+<hr style="border: 0; border-top: 1px solid #333; margin: 30px 0;">
+
+            <div class="section-title">Neler Yapıyorum? 🛠️</div>
+            <div class="services-grid">
+                <div class="service-item">
+                    <i class="fa-solid fa-code"></i>
+                    <h4>Web Geliştirme</h4>
+                    <p>Modern, hızlı ve SEO uyumlu web siteleri.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <h4>Mobil Tasarım</h4>
+                    <p>Telefonlarda kusursuz görünen responsive arayüzler.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <h4>UI/UX Tasarım</h4>
+                    <p>Kullanıcı dostu ve estetik ekran tasarımları.</p>
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #333; margin: 30px 0;">
+
+            <div class="section-title">Yolculuk 🚀</div>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2024 - Günümüz</div>
+                    <h4 class="timeline-title">TheAvciTR Kuruldu</h4>
+                    <p class="timeline-text">Kendi markamı oluşturdum ve profesyonel freelancer olarak global projelere açıldım.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2022 - 2023</div>
+                    <h4 class="timeline-title">Senior Developer</h4>
+                    <p class="timeline-text">Büyük ölçekli projelerde lider geliştirici olarak görev aldım. Backend mimarileri üzerine uzmanlaştım.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2020 - 2021</div>
+                    <h4 class="timeline-title">İlk Kod Satırı</h4>
+                    <p class="timeline-text">Yazılım dünyasına adım attım. HTML, CSS ve JS ile ilk projelerimi geliştirdim.</p>
+                </div>
+
+            </div>
+
+            <a href="contact.html" class="btn-primary" style="margin-top: 30px;">
+                Birlikte Çalışalım <i class="fa-solid fa-arrow-right" style="margin-left: 10px;"></i>
+            </a>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Ev</span></a>
+        <a href="projects.html" class="nav-item"><i class="fa-solid fa-rocket"></i><span>Projeler</span></a>
+        <a href="about.html" class="nav-item active"><i class="fa-solid fa-fingerprint"></i><span>Biz</span></a>
+        <a href="contact.html" class="nav-item"><i class="fa-solid fa-paper-plane"></i><span>İletişim</span></a>
+    </nav>
+
+    <script src="script.js"></script>
+    <footer class="site-footer">
+    <p>&copy; 2026 TheAvciTR. Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>

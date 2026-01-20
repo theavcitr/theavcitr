@@ -1,0 +1,1 @@
+Ajans kafasında tüm içeriklerin toplandığı bir web sitesi. Sistem birden fazla siteyi ayrık ayrık olmasındansa her birinin tek bir dala bağlanmasını tercih eder. Tıpkı bir ağacın kökü gibi
